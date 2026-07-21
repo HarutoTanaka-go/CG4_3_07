@@ -1,49 +1,81 @@
-#include "GameScene.h"
-#include <KamataEngine.h>
 #include <Windows.h>
+
+#include "GameScene.h"
+#include "KamataEngine.h"
+#include "TitleScene.h"
 
 using namespace KamataEngine;
 
 // Windowsアプリでのエントリーポイント(main関数)
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
-	// DirectXCommonインスタンスの取得
+
+	// エンジン初期化
+	KamataEngine::Initialize(L"LE3D_15_タナカ_ハルト");
+
+	// DirectX
 	DirectXCommon* dxCommon = DirectXCommon::GetInstance();
 
-	// エンジンの初期化
-	KamataEngine::Initialize(L"LE3D_15_タナカ_ハルト_CG4");
+	// タイトル生成
+	TitleScene* titleScene = new TitleScene();
+	titleScene->Initialize();
 
-	// ゲームシーンのインスタンス生成
-	GameScene* gameScene = new GameScene();
+	// ゲームシーン（まだ作らない）
+	GameScene* gameScene = nullptr;
 
-	// ゲームシーンの初期化
-	gameScene->Initialize();
+	// タイトル中か
+	bool isTitle = true;
 
 	// メインループ
 	while (true) {
-		// エンジンの更新
+
 		if (KamataEngine::Update()) {
 			break;
 		}
 
-		// ゲームシーンの更新
-		gameScene->Update();
+		//=====================
+		// 更新
+		//=====================
+		if (isTitle) {
 
-		// 描画開始
+			titleScene->Update();
+
+			// タイトル終了
+			if (titleScene->IsFinished()) {
+
+				delete titleScene;
+				titleScene = nullptr;
+
+				gameScene = new GameScene();
+				gameScene->Initialize();
+
+				isTitle = false;
+			}
+		} else {
+
+			gameScene->Update();
+		}
+
+		//=====================
+		// 描画
+		//=====================
 		dxCommon->PreDraw();
 
-		// ゲームシーン描画
-		gameScene->Draw();
+		if (isTitle) {
+			titleScene->Draw();
+		} else {
+			gameScene->Draw();
+		}
 
-		// 描画終了
 		dxCommon->PostDraw();
 	}
 
-	// ゲームシーンの解放
+	// 解放
 	delete gameScene;
-	// nullptrの代入
 	gameScene = nullptr;
 
-	// エンジンの終了処理
+	delete titleScene;
+	titleScene = nullptr;
+
 	KamataEngine::Finalize();
 
 	return 0;

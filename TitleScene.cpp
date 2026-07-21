@@ -38,7 +38,13 @@ void TitleScene::Update() {
 	if (position.y < 100) {
 		position.y += 2;
 	}
+
 	spriteFont_->SetPosition(position);
+
+	// Enterキーでゲーム開始
+	if (Input::GetInstance()->TriggerKey(DIK_RETURN)) {
+		isFinished_ = true;
+	}
 }
 
 // 描画
@@ -57,3 +63,5 @@ void TitleScene::Draw() {
 	// スプライト描画後処理
 	Sprite::PostDraw();
 }
+
+bool TitleScene::IsFinished() const { return isFinished_; }
