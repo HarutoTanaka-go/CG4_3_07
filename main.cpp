@@ -56,11 +56,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		// ① xを更新
 		//==================================================
 
-		if (Novice::GetInstance()->PushKey(DIK_LEFT)) {
+		if (Input::GetInstance()->PushKey(DIK_LEFT)) {
 			x -= 0.03f;
 		}
 
-		if (Novice::GetInstance()->PushKey(DIK_RIGHT)) {
+		if (Input::GetInstance()->PushKey(DIK_RIGHT)) {
 			x += 0.03f;
 		}
 
@@ -162,14 +162,14 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			    kGraphOrigin.y - y1 * kGraphScale};
 
 			// 短い線分をつなげてsinグラフにする
-			Novice::DrawLine(static_cast<int>(p0.x), static_cast<int>(p0.y), static_cast<int>(p1.x), static_cast<int>(p1.y), 0x44CCFFFF);
+			KamataEngine::DrawLine(static_cast<int>(p0.x), static_cast<int>(p0.y), static_cast<int>(p1.x), static_cast<int>(p1.y), 0x44CCFFFF);
 		}
 
 		//==================================================
 		// 接点を描画
 		//==================================================
 
-		Novice::DrawEllipse(static_cast<int>(contactPoint.x), static_cast<int>(contactPoint.y), 6, 6, 0.0f, 0xFFFFFFFF, kFillModeSolid);
+		KamataEngine::DrawEllipse(static_cast<int>(contactPoint.x), static_cast<int>(contactPoint.y), 6, 6, 0.0f, 0xFFFFFFFF, kFillModeSolid);
 
 		//==================================================
 		// 接線を描画
@@ -187,7 +187,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 		    contactPoint.y + tangent.y * kTangentLength};
 
-		Novice::DrawLine(static_cast<int>(tangentStart.x), static_cast<int>(tangentStart.y), static_cast<int>(tangentEnd.x), static_cast<int>(tangentEnd.y), 0xFFFF00FF);
+		KamataEngine::DrawLine(static_cast<int>(tangentStart.x), static_cast<int>(tangentStart.y), static_cast<int>(tangentEnd.x), static_cast<int>(tangentEnd.y), 0xFFFF00FF);
 
 		//==================================================
 		// 法線を描画
@@ -200,13 +200,13 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 		    contactPoint.y + normal.y * kNormalLength};
 
-		Novice::DrawLine(static_cast<int>(contactPoint.x), static_cast<int>(contactPoint.y), static_cast<int>(normalEnd.x), static_cast<int>(normalEnd.y), 0xFF00FFFF);
+		KamataEngine::DrawLine(static_cast<int>(contactPoint.x), static_cast<int>(contactPoint.y), static_cast<int>(normalEnd.x), static_cast<int>(normalEnd.y), 0xFF00FFFF);
 
 		//==================================================
 		// 四角形を描画
 		//==================================================
 
-		Novice::DrawQuad(
+		KamataEngine::DrawQuad(
 		    static_cast<int>(rectLeftTop.x), static_cast<int>(rectLeftTop.y),
 
 		    static_cast<int>(rectRightTop.x), static_cast<int>(rectRightTop.y),
